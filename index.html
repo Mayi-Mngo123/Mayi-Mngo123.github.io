@@ -9,6 +9,16 @@
 
 <style>
 
+/* my colors, change them here and the whole site changes */
+:root {
+    --bg: #111114;
+    --card: #1b1b20;
+    --text: #e8e8ea;
+    --muted: #9a9aa5;
+    --accent: #f5a524;
+    --line: #2c2c34;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -21,10 +31,9 @@ html {
 }
 
 body {
-    margin: 0;
     font-family: 'Segoe UI', 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #060000 10%, #7f0202 60%, #01471b 100%);
-    color: #fff;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.6;
 }
 
@@ -34,16 +43,12 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #38bdf8;
+    background: var(--accent);
     border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #0ea5e9;
 }
 
 /* Navigation */
@@ -51,125 +56,105 @@ nav {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(12px);
-    padding: 14px 20px;
+    background: rgba(17, 17, 20, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 14px 30px;
     display: flex;
-    justify-content: center;
-    gap: 35px;
+    justify-content: space-between;
+    align-items: center;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    transition: 0.3s;
+    border-bottom: 1px solid var(--line);
 }
 
-nav a {
-    color: #cbd5f5;
+.logo {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
     text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    position: relative;
+    font-size: 14px;
     transition: 0.3s;
-    letter-spacing: 0.5px;
 }
 
-nav a::after {
-    content: "";
-    position: absolute;
-    width: 0%;
-    height: 2.5px;
-    background: linear-gradient(90deg, #38bdf8, #a855f7);
-    left: 0;
-    bottom: -6px;
-    transition: width 0.3s ease;
-    border-radius: 2px;
-}
-
-nav a:hover {
-    color: #38bdf8;
-}
-
-nav a:hover::after {
-    width: 100%;
+.nav-links a:hover {
+    color: var(--accent);
 }
 
 /* Container */
 .container {
-    max-width: 1000px;
+    max-width: 900px;
     margin: auto;
-    padding: 80px 20px 40px;
+    padding: 100px 20px 40px;
 }
 
-/* Header */
+/* Header / hero */
 header {
-    text-align: center;
-    padding: 40px 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0 60px;
     animation: fadeInUp 0.8s ease;
 }
 
-header h1 {
-    color: green;
-}
-
 .profile-img {
-    width: 160px;
-    height: 200px;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    background: linear-gradient(135deg, #38bdf8, #a855f7) border-box;
+    width: 180px;
+    height: 180px;
+    border-radius: 20px;
+    border: 3px solid var(--accent);
     object-fit: cover;
     transition: 0.4s ease;
-    animation: float 3s ease-in-out infinite;
-}
-
-.profile-img h1 {
-    color: green;
 }
 
 .profile-img:hover {
-    transform: scale(1.05);
-    filter: brightness(1.05);
+    transform: rotate(-3deg) scale(1.04);
 }
 
-@keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
-    100% { transform: translateY(0px); }
+.hello {
+    color: var(--muted);
+    font-size: 15px;
 }
 
 h1 {
-    margin: 20px 0 8px;
-    font-size: 2.2rem;
-    background: linear-gradient(135deg, #fff, #38bdf8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    margin: 6px 0 10px;
+    color: var(--text);
 }
 
 .subtitle {
-    color: #38bdf8;
-    font-size: 1.1rem;
-    letter-spacing: 1px;
+    color: var(--accent);
+    font-size: 1.2rem;
     font-weight: 500;
+    min-height: 30px;
 }
 
 /* Typing cursor effect */
 .typed-text {
-    border-right: 2px solid #38bdf8;
+    border-right: 2px solid var(--accent);
     padding-right: 5px;
     animation: blink 0.7s infinite;
 }
 
 @keyframes blink {
-    0%, 100% { border-color: #38bdf8; }
+    0%, 100% { border-color: var(--accent); }
     50% { border-color: transparent; }
 }
 
 /* Sections */
 .section {
-    margin-bottom: 35px;
+    margin-bottom: 30px;
     opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    transform: translateY(40px);
+    transition: all 0.7s ease;
 }
 
 .section.show {
@@ -177,119 +162,124 @@ h1 {
     transform: translateY(0);
 }
 
-/* Cards with gradient border */
+/* Cards */
 .card {
-    background: rgba(255,255,255,0.04);
-    border-radius: 20px;
-    padding: 28px;
-    backdrop-filter: blur(10px);
-    transition: all 0.4s ease;
-    border: 1px solid rgba(56, 189, 248, 0.15);
-    position: relative;
-    overflow: hidden;
-}
-
-.card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(56,189,248,0.1), transparent);
-    transition: left 0.5s ease;
-}
-
-.card:hover::before {
-    left: 100%;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid var(--line);
+    transition: 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 0 15px rgba(56,189,248,0.2);
+    border-color: var(--accent);
 }
 
 h2 {
-    color: #38bdf8;
-    margin-bottom: 18px;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+/* little amber line before each heading */
+h2::before {
+    content: "";
     display: inline-block;
-    border-bottom: 2px solid #38bdf8;
-    padding-bottom: 5px;
+    width: 6px;
+    height: 22px;
+    background: var(--accent);
+    border-radius: 3px;
+    margin-right: 12px;
+    vertical-align: -3px;
+}
+
+/* About */
+#about p {
+    color: var(--muted);
+    line-height: 1.8;
 }
 
 /* Projects */
 .project {
-    margin-top: 25px;
-    padding: 15px;
-    border-radius: 16px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 18px;
     transition: 0.3s;
-    background: rgba(255,255,255,0.02);
+}
+
+.project:last-child {
+    margin-bottom: 0;
 }
 
 .project:hover {
-    background: rgba(56,189,248,0.05);
-    transform: translateX(8px);
+    background: rgba(245, 165, 36, 0.07);
+    transform: translateX(6px);
 }
 
-.project h1 {
-    font-size: 1.5rem;
-    margin: 0 0 8px 0;
-    color: #facc15;
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    color: #facc15;
+.project h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--text);
 }
 
 .project p {
-    margin-bottom: 10px;
-    color: #cbd5f5;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-size: 15px;
 }
-
 
 /* Buttons */
 .btn {
     display: inline-block;
-    margin-top: 10px;
     padding: 8px 20px;
-    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
-    color: #0f172a;
+    background: var(--accent);
+    color: #111114;
     font-weight: 600;
-    border-radius: 30px;
+    border-radius: 8px;
     text-decoration: none;
     font-size: 13px;
     transition: 0.3s ease;
-    box-shadow: 0 2px 8px rgba(56,189,248,0.3);
 }
 
 .btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 5px 18px rgba(56,189,248,0.5);
-    background: linear-gradient(90deg, #0ea5e9, #0284c7);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(245, 165, 36, 0.35);
 }
 
 /* Skills */
 .skills span {
     display: inline-block;
-    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(168,85,247,0.08));
+    background: transparent;
     padding: 8px 18px;
-    border-radius: 30px;
-    margin: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(56,189,248,0.2);
+    border-radius: 8px;
+    margin: 5px;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    transition: 0.3s ease;
     cursor: default;
 }
 
 .skills span:hover {
-    background: #38bdf8;
-    color: #0f172a;
+    background: var(--accent);
+    color: #111114;
+    border-color: var(--accent);
     transform: translateY(-3px);
-    border-color: transparent;
-    box-shadow: 0 5px 15px rgba(56,189,248,0.4);
+}
+
+/* Experience */
+#experience p {
+    margin: 8px 0;
+}
+
+#experience strong {
+    color: var(--accent);
+}
+
+.exp-info {
+    font-size: 14px;
+    color: var(--muted);
 }
 
 /* Contact */
@@ -303,20 +293,17 @@ h2 {
 
 .contact p a {
     text-decoration: none;
-    color: #1bd242;
+    color: var(--text);
     transition: 0.3s;
-    font-weight: 500;
 }
 
 .contact p a:hover {
-    color: #38bdf8;
-    transform: translateX(5px);
-    display: inline-block;
+    color: var(--accent);
 }
 
 .contact i {
     width: 30px;
-    color: #38bdf8;
+    color: var(--accent);
     font-size: 1.2rem;
 }
 
@@ -325,9 +312,9 @@ footer {
     text-align: center;
     margin-top: 50px;
     padding: 20px;
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 13px;
-    border-top: 1px solid rgba(56,189,248,0.15);
+    border-top: 1px solid var(--line);
 }
 
 /* Animations */
@@ -344,55 +331,41 @@ footer {
 
 /* Responsive */
 @media (max-width: 700px) {
-    .container {
-        padding: 80px 16px 30px;
-    }
-    
     nav {
-        gap: 18px;
-        padding: 10px 12px;
+        padding: 12px 16px;
     }
-    
-    nav a {
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
         font-size: 12px;
     }
-    
+
+    .container {
+        padding: 90px 16px 30px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
     h1 {
-        font-size: 1.8rem;
+        font-size: 1.9rem;
     }
-    
-    h2 {
-        font-size: 1.5rem;
-    }
-    
+
     .card {
-        padding: 20px;
+        padding: 22px;
     }
-    
-    .project h1 {
-        font-size: 1.3rem;
-    }
-    
+
     .contact p {
         flex-direction: column;
         align-items: flex-start;
         gap: 5px;
     }
-}
-
-/* Experience section */
-#experience p {
-    margin: 8px 0;
-}
-
-#experience strong {
-    color: #38bdf8;
-}
-
-/* About section text */
-#about p {
-    color: #cbd5f5;
-    line-height: 1.7;
 }
 </style>
 </head>
@@ -400,19 +373,25 @@ footer {
 <body>
 
 <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
+    <div class="logo">MM</div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
 
 <div class="container">
 
 <header>
     <img src="2.jpg" alt="Mayibongwe Mngometulu" class="profile-img">
-    <h1>Mayibongwe Mngometulu</h1>
-    <p class="subtitle"><span class="typed-text" id="typed"></span></p>
+    <div>
+        <p class="hello">Hi, I'm</p>
+        <h1>Mayibongwe Mngometulu</h1>
+        <p class="subtitle"><span class="typed-text" id="typed"></span></p>
+    </div>
 </header>
 
 <div class="section" id="about">
@@ -427,17 +406,17 @@ footer {
         <h2>Projects</h2>
 
         <div class="project">
-            <h1>No Q</h1>
+            <h3>No Q</h3>
             <p>Full booking system with payments, dashboards, and real-time features.</p>
             <a href="https://carwashes.africa/" class="btn" target="_blank">View Project</a>
-            <br><br>
+        </div>
 
-            <h1>SkillConnect</h1>
+        <div class="project">
+            <h3>SkillConnect</h3>
             <p>Final year school project. Service marketplace platform connecting customers with skilled service providers. Featuring provider profile, service listings, and location-based discovery.</p>
             <a href="https://skillconnect.infinityfree.io/" class="btn" target="_blank">View Project</a>
         </div>
 
-        
     </div>
 </div>
 
@@ -458,8 +437,8 @@ footer {
     <div class="card">
         <h2>Work Experience</h2>
         <p><strong>Jaekerna Investments (2025)</strong><br>
-        Web & Systems Developer</p>
-        <p style="margin-top: 12px; font-size: 14px; color: #94a3b8;">Building full-stack web applications, payment integrations, and client-facing platforms.</p>
+        Web &amp; Systems Developer</p>
+        <p class="exp-info">Building full-stack web applications, payment integrations, and client-facing platforms.</p>
     </div>
 </div>
 
@@ -488,7 +467,7 @@ const typedElement = document.getElementById("typed");
 
 function typeEffect() {
     const currentPhrase = phrases[index];
-    
+
     if (isDeleting) {
         typedElement.textContent = currentPhrase.substring(0, charIndex - 1);
         charIndex--;
@@ -496,27 +475,29 @@ function typeEffect() {
         typedElement.textContent = currentPhrase.substring(0, charIndex + 1);
         charIndex++;
     }
-    
+
+    // finished typing the word, wait then start deleting
     if (!isDeleting && charIndex === currentPhrase.length) {
         isDeleting = true;
         setTimeout(typeEffect, 2000);
         return;
     }
-    
+
+    // finished deleting, go to the next word
     if (isDeleting && charIndex === 0) {
         isDeleting = false;
         index = (index + 1) % phrases.length;
         setTimeout(typeEffect, 300);
         return;
     }
-    
+
     const speed = isDeleting ? 80 : 120;
     setTimeout(typeEffect, speed);
 }
 
 typeEffect();
 
-// Intersection Observer for sections
+// Make sections fade in when you scroll to them
 const sections = document.querySelectorAll('.section');
 
 const observer = new IntersectionObserver(entries => {
@@ -533,22 +514,7 @@ sections.forEach(section => {
     observer.observe(section);
 });
 
-// Nav links smooth scroll with offset
-document.querySelectorAll('nav a').forEach(link => {
-    link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href').substring(1);
-        const target = document.getElementById(targetId);
-        if (target) {
-            const offset = 70;
-            const elementPosition = target.offsetTop - offset;
-            window.scrollTo({
-                top: elementPosition,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
+// (smooth scroll is done in the CSS now with scroll-behavior and scroll-padding-top)
 </script>
 </body>
 </html>
